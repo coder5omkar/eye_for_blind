@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye for Blind - AI Image Description</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👁️ Eye for Blind</h1>
+            <p>AI-powered image description system for visually impaired</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Image Input Methods -->
+            <div class="input-methods">
+                <div class="method-tabs">
+                    <button class="tab-button active" onclick="openTab('upload-tab')">Upload Image</button>
+                    <button class="tab-button" onclick="openTab('camera-tab')">Camera</button>
+                    <button class="tab-button" onclick="openTab('url-tab')">Image URL</button>
+                </div>
+
+                <!-- Upload Tab -->
+                <div id="upload-tab" class="tab-content active">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">📁</span>
+                            <p>Click to upload an image or drag and drop</p>
+                            <small>Supported formats: JPG, PNG, WebP (Max 16MB)</small>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- Camera Tab -->
+                <div id="camera-tab" class="tab-content">
+                    <div class="camera-container">
+                        <video id="video" autoplay playsinline></video>
+                        <div class="camera-controls">
+                            <button id="startCamera">Start Camera</button>
+                            <button id="captureBtn" disabled>Capture & Describe</button>
+                            <button id="stopCamera" disabled>Stop Camera</button>
+                        </div>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                </div>
+
+                <!-- URL Tab -->
+                <div id="url-tab" class="tab-content">
+                    <div class="url-input">
+                        <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+                        <button id="loadUrl">Load Image</button>
+                    </div>
+                    <div id="urlPreview" class="image-preview"></div>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <h3>Image Preview</h3>
+                <div id="imagePreview" class="image-preview">
+                    <p>No image selected</p>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="settings">
+                <h3>Generation Settings</h3>
+                <div class="setting-group">
+                    <label for="maxLength">Max Caption Length:</label>
+                    <input type="range" id="maxLength" min="10" max="100" value="50">
+                    <span id="maxLengthValue">50</span>
+                </div>
+                <div class="setting-group">
+                    <label for="numBeams">Beam Search Size:</label>
+                    <input type="range" id="numBeams" min="1" max="10" value="5">
+                    <span id="numBeamsValue">5</span>
+                </div>
+                <div class="setting-group">
+                    <label for="temperature">Creativity:</label>
+                    <input type="range" id="temperature" min="0.1" max="2.0" step="0.1" value="1.0">
+                    <span id="temperatureValue">1.0</span>
+                </div>
+                <div class="setting-group">
+                    <label for="language">Language:</label>
+                    <select id="language">
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="generateBtn" disabled>Generate Description</button>
+                <button id="speakBtn" disabled>Speak Description</button>
+                <button id="stopBtn">Stop Speech</button>
+            </div>
+
+            <!-- Results -->
+            <div class="results">
+                <h3>Generated Description</h3>
+                <div id="result" class="result-box">
+                    <p id="captionText">Description will appear here...</p>
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Generating description...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div class="system-info">
+            <button id="infoBtn">System Info</button>
+            <div id="infoPanel" class="info-panel" style="display: none;">
+                <h4>System Information</h4>
+                <div id="modelInfo"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
